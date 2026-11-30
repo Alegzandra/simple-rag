@@ -1,1 +1,1 @@
-Everything extra goes in this folder.
+Architecture diagram referenced from the main README.
