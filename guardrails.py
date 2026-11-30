@@ -1,10 +1,10 @@
 """Safety layers around the RAG pipeline.
 
 Two layers detect prompt injection:
-  1. rules (regex): free, exact phrasings          -> safe to BLOCK on
-  2. meaning (embeddings): compares the text with a library of known attacks
-     and a library of normal questions             -> used to FLAG questions and
+  1. rules (regex): free, exact phrasings          -> used to BLOCK questions and
                                                       to STRIP sentences from documents
+  2. meaning (embeddings): compares the text with a library of known attacks
+     and a library of normal questions             -> used only to FLAG questions
 """
 import re
 
