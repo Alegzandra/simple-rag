@@ -102,12 +102,11 @@ def flag_injection(text: str) -> bool:
 
 
 def strip_injections(text: str) -> tuple[str, int]:
-    """Remove instruction-like sentences from retrieved text, by rules OR by meaning.
-    A false positive here only drops one sentence, so we can be stricter than with users."""
+    """Remove instruction-like sentences from retrieved text, using the rules only.
+    The embedding check is not used here: on real IT documents it removed legitimate
+    sentences (e.g. the MFA step of the VPN guide), so it only flags user questions."""
+  
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
-    margins = injection_margins(sentences)
-    #kept = [s for s, m in zip(sentences, margins)
-    #        if not matches_rules(s) and m <= config.INJECTION_MARGIN]
     kept = [s for s in sentences if not matches_rules(s)]
     return " ".join(kept), len(sentences) - len(kept)
 
