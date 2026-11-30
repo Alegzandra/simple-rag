@@ -85,12 +85,6 @@ The score threshold was chosen from measured scores: relevant questions had top 
 
 Ten cases make this a smoke test, not a benchmark. The judge has not yet been validated against human labels.
 
-## What building it showed
-
-- **The embedding model and the chat model evicted each other from memory** on a laptop, adding about 2 s to every retrieval. Timing each stage separately located the cost: the vector search itself took milliseconds.
-- **gpt-oss sometimes cites with full-width brackets** (`【1】`), which silently dropped every source until the output was normalised.
-- **An embedding-based injection filter removed legitimate sentences** from the documentation (including the MFA step of the VPN guide), because real IT docs talk about passwords and admin accounts. Document stripping was restricted to rules; the embedding signal now only flags.
-- **The injection detector was first tested on examples that were also in its reference library**, which made it look better than it was. Held-out examples are needed for an honest score.
 
 ## Limitations and next steps
 
